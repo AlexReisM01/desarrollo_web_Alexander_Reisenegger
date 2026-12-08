@@ -1,56 +1,27 @@
-# Tarea 1 - Sistema de avistamientos de aves
+# Sistema de avistamientos de aves
 
-Este prototipo fue desarrollado como una interfaz estática en HTML5, CSS3 y JavaScript, sin uso de servidor web ni persistencia de datos, con el objetivo de validar la navegación, los formularios y las reglas de validación del sistema propuesto.
+Aplicación web para registrar voluntarios y avistamientos, consultar detalles y visualizar estadísticas.
 
-## Decisiones de diseño
+## Aplicación anterior (Flask)
 
-- Se implementaron 5 páginas principales:
-  - Inicio
-  - Registro de voluntario
-  - Registro de avistamiento
-  - Consulta de avistamientos
-  - Indicadores y métricas
-- Se usaron etiquetas semánticas como `header`, `main`, `section`, `nav`, `form`, `table` y `footer` para mejorar la legibilidad del código y la accesibilidad.
-- La validación se realiza completamente con JavaScript para cumplir con la exigencia de no depender de `required` como validación principal.
-- Los formularios incluyen mensajes claros de error y éxito en pantalla.
-- La estructura es responsive y funciona en distintas resoluciones mediante media queries.
+La aplicación original continúa disponible con Flask, SQLAlchemy y MySQL Connector. Instale las dependencias Python del entorno y ejecute `python app.py`.
 
-## Validaciones implementadas
+## Buscador y evaluación (Spring Boot)
 
-### Registro de voluntario
-- Nombre y apellidos obligatorios.
-- RUN con formato válido.
-- Correo electrónico con formato válido.
-- Teléfono móvil con formato válido.
-- Región y comuna obligatorias.
-- Se valida la presencia de datos requeridos y la estructura del contenido.
+El módulo `springboot/` implementa el buscador asíncrono y la evaluación de avistamientos con Java 17+, Spring Boot, Spring Data JPA y MySQL.
 
-### Registro de avistamiento
-- Voluntario reportante obligatorio.
-- Tipo de ave, nombre, fecha, hora, región, comuna y lugar obligatorios.
-- Se exige al menos un archivo de imagen o video.
-- La fecha no puede estar en el futuro y debe corresponder a los últimos 5 años.
-- Se validan los campos obligatorios y la consistencia temporal.
+1. Cree/cargue el esquema `tarea2` según los scripts del proyecto. No vuelva a ejecutar `tarea2.sql` sobre una base de datos existente, porque elimina y recrea el esquema.
+2. Ejecute `tabla-comentario.sql` y `migracion-tarea3.sql` si aún no lo ha hecho.
+3. Ejecute `tabla-nota.sql` para crear la tabla de evaluaciones.
+4. Configure `DB_URL`, `DB_USERNAME` y `DB_PASSWORD` (por defecto, la conexión local `tarea2` con el usuario `cc5002`).
+5. Desde `springboot/`, ejecute `mvn spring-boot:run` y abra `http://localhost:8080`.
 
-### Consulta de avistamientos
-- Filtros por tipo de ave.
-- Ordenamiento por fecha y lugar.
-- Paginación con resultados por página.
-- Tabla dinámica simulando registros del sistema.
+La página realiza las búsquedas y envía las evaluaciones con `fetch`. La nota mostrada es el promedio de las evaluaciones guardadas; las evaluaciones aceptadas son enteros entre 1 y 7, validados tanto en Spring Boot como en el cliente.
 
-### Indicadores
-- Resumen con métricas clave.
-- Gráfico de barras por tipo de ave.
-- Gráfico circular por región de voluntarios.
 
-## Cómo abrir el prototipo
+## Decisiones de implementación
 
-Puedes abrir directamente cualquiera de los archivos `.html` en el navegador, por ejemplo:
-
-- `index.html`
-
-No es necesario iniciar un servidor ni instalar dependencias.
-
-## Nota
-
-Este es un prototipo de interfaz, por lo que los datos ingresados no se almacenan ni se persisten entre sesiones.
+- Los comentarios se consultan y agregan de forma asíncrona con `fetch`. La validación se ejecuta en el navegador y nuevamente en Flask; el nombre permite entre 3 y 50 caracteres y el texto entre 5 y 300 caracteres.
+- La categoría elegida al registrar un avistamiento se persiste en `avistamiento.tipo_ave`. Por ello, el gráfico circular cuenta los avistamientos por categoría (Pájaro, Ave marina, Rapaz, Ave de humedal, Ave costera y Otra), en lugar de agrupar por especie.
+- La API `/api/estadisticas` obtiene desde MySQL los avistamientos por día, avistamientos por categoría y voluntarios por comuna. Los tres gráficos se dibujan en el navegador con Chart.js 4, biblioteca JavaScript de licencia MIT servida desde jsDelivr.
+- El contenido de los comentarios se agrega al DOM como texto, no como HTML, para que entradas con marcado no se ejecuten.
