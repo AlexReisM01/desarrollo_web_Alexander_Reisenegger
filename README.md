@@ -18,6 +18,12 @@ El módulo `springboot/` implementa el buscador asíncrono y la evaluación de a
 
 La página realiza las búsquedas y envía las evaluaciones con `fetch`. La nota mostrada es el promedio de las evaluaciones guardadas; las evaluaciones aceptadas son enteros entre 1 y 7, validados tanto en Spring Boot como en el cliente.
 
+## Administración de registros (Tarea 5)
+
+Antes de ejecutar Spring Boot, aplique `modificaciones-base-datos.sql` una sola vez sobre el esquema `tarea2`; este agrega `registro.eliminado` y crea la tabla `log`. Mantenga el directorio `uploads/` disponible para servir las fotografías y videos existentes. Desde `springboot/`, inicie con `mvn spring-boot:run` y visite `/admin-registros`, `/mensajes-log` o `/estadisticas-registros`.
+
+La galería y el historial solicitan inicio de sesión mediante Spring Security. `cc5002` puede administrar registros y consultar el historial; `auditor` solo puede consultar el historial. La página de estadísticas es pública. La eliminación es lógica y cada acción guarda el motivo en `log`.
+
 
 ## Decisiones de implementación
 

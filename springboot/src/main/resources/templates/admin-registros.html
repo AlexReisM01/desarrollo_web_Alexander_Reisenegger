@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrar registros</title>
+  <link rel="stylesheet" th:href="@{/css/tarea5.css}">
+  <script th:src="@{/js/admin-registros.js}" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Administración</p>
+      <h1>Registros de avistamientos</h1>
+      <nav aria-label="Navegación principal">
+        <a th:href="@{/}">Buscador</a>
+        <a th:href="@{/mensajes-log}">Historial de acciones</a>
+        <a th:href="@{/estadisticas-registros}">Estadísticas</a>
+      </nav>
+    </header>
+
+    <p class="notice" role="status" th:if="${mensajeExito}" th:text="${mensajeExito}"></p>
+    <p class="notice" th:if="${#lists.isEmpty(registros)}">No hay registros vigentes para mostrar.</p>
+
+    <section class="gallery" aria-label="Galería de registros">
+      <article class="media-item" th:each="registro : ${registros}">
+        <div class="media-frame">
+          <video th:if="${registro.video}" controls preload="metadata">
+            <source th:src="@{/uploads/{archivo}(archivo=${registro.nombreArchivo})}">
+            Tu navegador no puede reproducir este video.
+          </video>
+          <img th:unless="${registro.video}"
+               th:src="@{/uploads/{archivo}(archivo=${registro.nombreArchivo})}"
+               alt="Fotografía del avistamiento" loading="lazy">
+        </div>
+        <div class="media-details">
+          <p class="sighting-date" th:text="${registro.fechaHora}"></p>
+          <p><span>Comuna</span><strong th:text="${registro.comuna}"></strong></p>
+          <p><span>Correo del voluntario</span><strong th:text="${registro.email}"></strong></p>
+          <button class="delete-button" type="button"
+                  th:attr="data-id=${registro.id},data-filename=${registro.nombreArchivo}">Marcar como eliminado</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="eliminar-dialog" class="reason-dialog">
+    <form method="post" th:action="@{/admin-registros/eliminar}" th:object="${motivoEliminacion}"
+          th:attr="data-invalid=${#fields.hasErrors('motivo')}">
+      <h2>Motivo de eliminación</h2>
+      <p id="registro-seleccionado"></p>
+      <input id="registro-id" type="hidden" name="id">
+      <label for="motivo">Motivo (5 a 200 caracteres)</label>
+      <textarea id="motivo" th:field="*{motivo}" minlength="5" maxlength="200" required></textarea>
+      <p class="field-error" th:if="${#fields.hasErrors('motivo')}" th:errors="*{motivo}"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" type="button" id="cancelar-eliminacion">Cancelar</button>
+        <button class="delete-button" type="submit">Confirmar eliminación</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

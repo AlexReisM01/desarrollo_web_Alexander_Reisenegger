@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial de acciones</title>
+  <link rel="stylesheet" th:href="@{/css/tarea5.css}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Auditoría</p>
+      <h1>Historial de acciones</h1>
+      <nav aria-label="Navegación principal">
+        <a th:href="@{/}">Buscador</a>
+        <a th:href="@{/admin-registros}">Administrar registros</a>
+        <a th:href="@{/estadisticas-registros}">Estadísticas</a>
+      </nav>
+    </header>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Fecha</th><th scope="col">Mensaje</th></tr></thead>
+        <tbody>
+          <tr th:each="log : ${logs}">
+            <td th:text="${log.id}"></td>
+            <td th:text="${log.fechaFormateada}"></td>
+            <td th:text="${log.mensaje}"></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(logs)}"><td colspan="3">Aún no hay acciones registradas.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

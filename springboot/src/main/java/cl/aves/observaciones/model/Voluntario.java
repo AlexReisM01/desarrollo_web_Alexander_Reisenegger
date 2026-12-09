@@ -19,6 +19,9 @@ public class Voluntario {
     @jakarta.persistence.Column(nullable = false)
     private String nombre;
 
+    @jakarta.persistence.Column(nullable = false)
+    private String email;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "comuna_id", nullable = false)
     private Comuna comuna;
@@ -28,6 +31,10 @@ public class Voluntario {
 
     public String getNombre() {
         return nombre;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public Comuna getComuna() {

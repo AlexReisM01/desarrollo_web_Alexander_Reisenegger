@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estadísticas de registros</title>
+  <link rel="stylesheet" th:href="@{/css/tarea5.css}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script th:src="@{/js/estadisticas-registros.js}" defer></script>
+</head>
+<body>
+  <main class="page-shell stats-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Estado de la evidencia</p>
+      <h1>Estadísticas de registros</h1>
+      <nav aria-label="Navegación principal">
+        <a th:href="@{/}">Buscador</a>
+        <a th:href="@{/admin-registros}">Administrar registros</a>
+        <a th:href="@{/mensajes-log}">Historial de acciones</a>
+      </nav>
+    </header>
+    <section class="chart-section" aria-labelledby="chart-title">
+      <h2 id="chart-title">Registros vigentes y eliminados</h2>
+      <div id="registro-counts" class="chart-wrap"
+           th:attr="data-vigentes=${vigentes},data-eliminados=${eliminados}">
+        <canvas id="registro-chart" role="img" aria-label="Gráfico del total de registros vigentes y eliminados"></canvas>
+      </div>
+      <div class="count-summary">
+        <p>Vigentes <strong th:text="${vigentes}"></strong></p>
+        <p>Eliminados <strong th:text="${eliminados}"></strong></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
