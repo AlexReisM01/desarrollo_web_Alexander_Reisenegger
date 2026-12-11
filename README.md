@@ -22,6 +22,8 @@ La página realiza las búsquedas y envía las evaluaciones con `fetch`. La nota
 
 Antes de ejecutar Spring Boot, aplique `modificaciones-base-datos.sql` una sola vez sobre el esquema `tarea2`; este agrega `registro.eliminado` y crea la tabla `log`. Mantenga el directorio `uploads/` disponible para servir las fotografías y videos existentes. Desde `springboot/`, inicie con `mvn spring-boot:run` y visite `/admin-registros`, `/mensajes-log` o `/estadisticas-registros`.
 
+Para cargar muestras visuales sin alterar datos existentes, ejecute opcionalmente `datos-demo-tarea5.sql` después de la migración. El script agrega un voluntario de prueba, tres registros de demostración y una entrada de auditoría; puede ejecutarse más de una vez sin duplicarlos. Usa la ilustración original `uploads/ave-demo.svg`.
+
 La galería y el historial solicitan inicio de sesión mediante Spring Security. `cc5002` puede administrar registros y consultar el historial; `auditor` solo puede consultar el historial. La página de estadísticas es pública. La eliminación es lógica y cada acción guarda el motivo en `log`.
 
 
